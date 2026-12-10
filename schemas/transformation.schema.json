@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "Operation": {
+      "enum": [
+        "import",
+        "inspection",
+        "baseline_evaluation",
+        "ablation",
+        "compression",
+        "quantization",
+        "recovery",
+        "wake",
+        "sleep",
+        "consolidation",
+        "rollback",
+        "export"
+      ],
+      "title": "Operation",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "config": {
+      "additionalProperties": true,
+      "title": "Config",
+      "type": "object"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "operation": {
+      "$ref": "#/$defs/Operation"
+    },
+    "parent_model_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Model Id"
+    },
+    "result": {
+      "additionalProperties": true,
+      "title": "Result",
+      "type": "object"
+    }
+  },
+  "required": [
+    "model_id",
+    "operation"
+  ],
+  "title": "TransformationRecord",
+  "type": "object"
+}
