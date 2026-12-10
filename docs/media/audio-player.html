@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MURDOK MODEL FORGE · Audioestudio</title>
+<style>
+  :root {
+    --bg:#0b0f0e; --surface:#131917; --surface-2:#17201d; --border:#26302c;
+    --text:#e8ede9; --muted:#8fa39a; --faint:#5f736a;
+    --accent:#3ddc91; --accent-2:#6ff0b2; --danger:#f0605c;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:32px;
+    color:var(--text); font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 520px at 84% -10%, rgba(61,220,145,.09), transparent 60%),
+      radial-gradient(700px 420px at -8% 108%, rgba(90,169,230,.06), transparent 60%),
+      linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px),
+      var(--bg);
+    background-size:auto,auto,56px 56px,56px 56px,auto;
+  }
+  .player {
+    width:min(860px,100%); background:linear-gradient(180deg,rgba(23,32,29,.96),rgba(19,25,23,.98));
+    border:1px solid var(--border); border-radius:18px; padding:26px;
+    box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 80px rgba(0,0,0,.45);
+  }
+  .top { display:flex; gap:18px; align-items:center; }
+  .cover {
+    width:96px; height:96px; border-radius:14px; flex:none; position:relative; overflow:hidden;
+    border:1px solid rgba(61,220,145,.35);
+    background:
+      radial-gradient(70px 70px at 35% 30%, rgba(61,220,145,.22), transparent 65%),
+      linear-gradient(145deg,#16231d,#0a0e0c);
+  }
+  .cover::before {
+    content:""; position:absolute; inset:26px; border:2px solid var(--accent); border-radius:6px;
+    transform:rotate(45deg); opacity:.85;
+  }
+  .cover::after {
+    content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.02) 6px 7px);
+  }
+  .kicker { font:10px/1.3 ui-monospace,monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
+  h1 { margin:6px 0 4px; font-size:20px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); font-size:12.5px; margin:0; }
+  .badges { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .badge {
+    font:10px ui-monospace,monospace; letter-spacing:.04em; color:var(--muted);
+    border:1px solid var(--border); border-radius:99px; padding:2px 8px; background:rgba(255,255,255,.02);
+  }
+  canvas { width:100%; height:128px; display:block; margin:22px 0 8px; cursor:pointer; border-radius:10px; background:rgba(7,10,9,.45); border:1px solid var(--border); }
+  .time { display:flex; justify-content:space-between; color:var(--faint); font:11px ui-monospace,monospace; }
+  .controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  button {
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+    border-radius:10px; min-height:38px; padding:8px 13px; cursor:pointer; font-weight:550;
+    transition:background .15s ease,border-color .15s ease,transform .12s ease;
+  }
+  button:hover { background:#1e2a25; border-color:#3e4d47; }
+  button:active { transform:translateY(1px); }
+  button.primary { background:linear-gradient(180deg,#46e59a,#32cd86); color:#06120c; border-color:rgba(61,220,145,.55); min-width:48px; }
+  button.primary:hover { background:linear-gradient(180deg,#6ff0b2,#3ddc91); }
+  button svg { width:17px; height:17px; fill:currentColor; }
+  .speed { display:flex; gap:4px; margin-left:auto; }
+  .speed button { min-height:30px; padding:3px 9px; font:11px ui-monospace,monospace; color:var(--muted); }
+  .speed button.active { color:var(--accent); border-color:rgba(61,220,145,.35); background:rgba(61,220,145,.1); }
+  .volume { display:flex; align-items:center; gap:8px; color:var(--faint); }
+  input[type=range] { accent-color:var(--accent); width:110px; }
+  .foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:18px; padding-top:14px; border-top:1px solid var(--border); color:var(--faint); font-size:11px; }
+  .foot a { color:var(--accent); text-decoration:none; }
+  .hint { margin-top:10px; color:var(--faint); font-size:11px; }
+  .chapter-title { margin-top:20px; font:10px ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
+  .chapters { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-top:8px; }
+  .chapter { text-align:left; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,.015); border:1px solid var(--border); color:var(--muted); font-size:12px; }
+  .chapter strong { display:block; color:var(--text); font-size:12px; margin-bottom:2px; }
+  @media (max-width:620px) { .top { flex-direction:column; align-items:flex-start; } .speed { margin-left:0; } }
+</style>
+</head>
+<body>
+<main class="player">
+  <div class="top">
+    <div class="cover" aria-hidden="true"></div>
+    <div>
+      <div class="kicker">Audioestudio · CS-CLM</div>
+      <h1>IA que se automejora sin crecer</h1>
+      <p class="sub">Aprendizaje continuo de volumen constante · MURDOK MODEL FORGE</p>
+      <div class="badges">
+        <span class="badge">audio del propietario</span>
+        <span class="badge">local-first</span>
+        <span class="badge" id="dur">—</span>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="wave" aria-label="Forma de onda interactiva" role="img"></canvas>
+  <div class="time"><span id="current">0:00</span><span id="total">0:00</span></div>
+
+  <audio id="audio" preload="metadata" src="IA_que_se_automejora_sin_crecer.m4a"></audio>
+
+  <div class="controls">
+    <button id="back" title="Retroceder 10 s" aria-label="Retroceder 10 segundos">−10s</button>
+    <button class="primary" id="play" title="Reproducir / pausar" aria-label="Reproducir">
+      <svg viewBox="0 0 24 24" id="icon"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button id="forward" title="Avanzar 10 s" aria-label="Avanzar 10 segundos">+10s</button>
+    <div class="volume">
+      <span>VOL</span>
+      <input id="volume" type="range" min="0" max="1" step="0.05" value="0.9" aria-label="Volumen" />
+    </div>
+    <div class="speed" role="group" aria-label="Velocidad de reproducción">
+      <button data-speed="0.75">0.75×</button>
+      <button data-speed="1" class="active">1×</button>
+      <button data-speed="1.25">1.25×</button>
+      <button data-speed="1.5">1.5×</button>
+    </div>
+  </div>
+
+  <div class="chapter-title">Marcadores conceptuales</div>
+  <div class="chapters">
+    <button class="chapter" data-seek="0"><strong>00 · Apertura</strong>El problema de los pesos congelados</button>
+    <button class="chapter" data-seek="0.25"><strong>25 % · Vigilia</strong>Currículo y verificación externa</button>
+    <button class="chapter" data-seek="0.5"><strong>50 % · Sueño</strong>LoRA efímero, Fisher y OGD</button>
+    <button class="chapter" data-seek="0.75"><strong>75 % · Gate</strong>Consolidación atómica y rollback</button>
+  </div>
+
+  <div class="foot">
+    <span>Espacio: play/pausa · ←/→: ±5 s · ↑/↓: volumen</span>
+    <a href="IA_que_se_automejora_sin_crecer.m4a" download>Descargar audio (M4A)</a>
+  </div>
+  <div class="hint">Los marcadores son proporcionales a la duración del audio; no son capítulos fijados por el autor.</div>
+</main>
+
+<script>
+(() => {
+  const audio = document.getElementById("audio");
+  const canvas = document.getElementById("wave");
+  const ctx = canvas.getContext("2d");
+  const playBtn = document.getElementById("play");
+  const icon = document.getElementById("icon");
+  const currentEl = document.getElementById("current");
+  const totalEl = document.getElementById("total");
+  const durEl = document.getElementById("dur");
+  const volume = document.getElementById("volume");
+  const peaks = [];
+  let duration = 0;
+  let decoded = false;
+
+  const fmt = (s) => {
+    if (!Number.isFinite(s)) return "0:00";
+    const m = Math.floor(s / 60);
+    const r = Math.floor(s % 60);
+    return `${m}:${String(r).padStart(2, "0")}`;
+  };
+
+  const sizeCanvas = () => {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const draw = () => {
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+    const progress = duration ? audio.currentTime / duration : 0;
+    const bars = Math.max(48, Math.floor(w / 5));
+    for (let i = 0; i < bars; i += 1) {
+      const p = i / bars;
+      const value = peaks.length ? peaks[Math.floor(p * peaks.length)] : 0.35 + 0.25 * Math.sin(i * 0.7);
+      const height = Math.max(4, value * (h - 26));
+      const x = i * (w / bars) + 1;
+      const y = (h - height) / 2;
+      ctx.fillStyle = p <= progress ? "#3ddc91" : "rgba(143,163,154,.28)";
+      ctx.beginPath();
+      ctx.roundRect(x, y, Math.max(2, w / bars - 2), height, 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "rgba(232,237,233,.55)";
+    ctx.fillRect(progress * w, 0, 1, h);
+  };
+
+  const decode = async () => {
+    try {
+      const response = await fetch(audio.src);
+      const buffer = await response.arrayBuffer();
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const decodedBuffer = await audioCtx.decodeAudioData(buffer);
+      const data = decodedBuffer.getChannelData(0);
+      const samples = 420;
+      const block = Math.floor(data.length / samples) || 1;
+      let max = 0;
+      for (let i = 0; i < samples; i += 1) {
+        let sum = 0;
+        for (let j = 0; j < block; j += 1) sum += Math.abs(data[i * block + j] || 0);
+        const value = sum / block;
+        peaks.push(value);
+        max = Math.max(max, value);
+      }
+      if (max > 0) for (let i = 0; i < peaks.length; i += 1) peaks[i] /= max;
+      decoded = true;
+      audioCtx.close();
+      draw();
+    } catch {
+      /* file:// or CORS: keep the deterministic fallback waveform */
+    }
+  };
+
+  const sync = () => {
+    currentEl.textContent = fmt(audio.currentTime);
+    totalEl.textContent = fmt(duration);
+    durEl.textContent = duration ? fmt(duration) : "cargando…";
+    draw();
+  };
+
+  audio.addEventListener("loadedmetadata", () => {
+    duration = audio.duration || 0;
+    sync();
+  });
+  audio.addEventListener("timeupdate", sync);
+  audio.addEventListener("play", () => {
+    icon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+    playBtn.setAttribute("aria-label", "Pausar");
+  });
+  audio.addEventListener("pause", () => {
+    icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+    playBtn.setAttribute("aria-label", "Reproducir");
+  });
+  audio.addEventListener("ended", () => {
+    icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+  });
+
+  playBtn.addEventListener("click", async () => {
+    if (audio.paused) {
+      try { await audio.play(); } catch { /* autoplay policy */ }
+    } else {
+      audio.pause();
+    }
+  });
+  document.getElementById("back").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+  document.getElementById("forward").addEventListener("click", () => { audio.currentTime = Math.min(duration || audio.currentTime + 10, audio.currentTime + 10); });
+  volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
+
+  canvas.addEventListener("click", (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (duration) audio.currentTime = ((event.clientX - rect.left) / rect.width) * duration;
+  });
+
+  document.querySelectorAll("[data-speed]").forEach((button) => {
+    button.addEventListener("click", () => {
+      audio.playbackRate = Number(button.dataset.speed);
+      document.querySelectorAll("[data-speed]").forEach((b) => b.classList.toggle("active", b === button));
+    });
+  });
+  document.querySelectorAll("[data-seek]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (duration) audio.currentTime = Number(button.dataset.seek) * duration;
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.target.matches("input,textarea")) return;
+    if (event.code === "Space") { event.preventDefault(); playBtn.click(); }
+    if (event.code === "ArrowLeft") audio.currentTime = Math.max(0, audio.currentTime - 5);
+    if (event.code === "ArrowRight") audio.currentTime = Math.min(duration || Infinity, audio.currentTime + 5);
+    if (event.code === "ArrowUp") { event.preventDefault(); audio.volume = Math.min(1, audio.volume + 0.05); volume.value = String(audio.volume); }
+    if (event.code === "ArrowDown") { event.preventDefault(); audio.volume = Math.max(0, audio.volume - 0.05); volume.value = String(audio.volume); }
+  });
+
+  audio.volume = Number(volume.value);
+  sizeCanvas(); draw();
+  window.addEventListener("resize", () => { sizeCanvas(); draw(); });
+  decode();
+})();
+</script>
+</body>
+</html>
