@@ -1,0 +1,17 @@
+{
+  "enum": [
+    "IMPORTED",
+    "INSPECTED",
+    "BASELINE_VALIDATED",
+    "ABLITERATED",
+    "COMPRESSED",
+    "RECOVERED",
+    "LEARNING_CANDIDATE",
+    "CONSOLIDATED",
+    "VALIDATED",
+    "EXPORTED",
+    "REJECTED",
+    "ROLLED_BACK"
+  ],
+  "type": "string"
+}
