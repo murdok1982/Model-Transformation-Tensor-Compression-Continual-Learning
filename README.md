@@ -167,9 +167,9 @@ La pieza sonora **«IA que se automejora sin crecer»** acompaña al estudio gr�
 </p>
 
 <p align="center">
-  <video controls preload="metadata" poster="docs/media/audio-cover.jpg" width="100%" src="https://murdok1982.github.io/Model-Transformation-Tensor-Compression-Continual-Learning/media/audio-podcast.mp4">
+  <video controls preload="metadata" poster="docs/media/audio-cover.jpg" width="100%" src="https://github.com/user-attachments/assets/8b654986-b1d8-4b53-ac15-8bc64876ba29">
     Tu navegador no puede reproducir el audio incrustado. Usa el
-    <a href="https://murdok1982.github.io/Model-Transformation-Tensor-Compression-Continual-Learning/media/audio-podcast.mp4">MP4</a>
+    <a href="https://github.com/user-attachments/assets/8b654986-b1d8-4b53-ac15-8bc64876ba29">MP4</a>
     o el <a href="https://murdok1982.github.io/Model-Transformation-Tensor-Compression-Continual-Learning/media/audio-player.html">reproductor interactivo</a>.
   </video>
 </p>
