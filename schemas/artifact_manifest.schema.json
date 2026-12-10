@@ -1,0 +1,170 @@
+{
+  "$defs": {
+    "GateStatus": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE"
+      ],
+      "title": "GateStatus",
+      "type": "string"
+    },
+    "Operation": {
+      "enum": [
+        "import",
+        "inspection",
+        "baseline_evaluation",
+        "ablation",
+        "compression",
+        "quantization",
+        "recovery",
+        "wake",
+        "sleep",
+        "consolidation",
+        "rollback",
+        "export"
+      ],
+      "title": "Operation",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Reproducible description of a transformed model artifact.",
+  "properties": {
+    "architecture": {
+      "title": "Architecture",
+      "type": "string"
+    },
+    "artifact_hash": {
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Artifact Hash",
+      "type": "string"
+    },
+    "bytes_after": {
+      "minimum": 0,
+      "title": "Bytes After",
+      "type": "integer"
+    },
+    "bytes_before": {
+      "minimum": 0,
+      "title": "Bytes Before",
+      "type": "integer"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dependencies": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Dependencies",
+      "type": "object"
+    },
+    "dtype": {
+      "default": "float32",
+      "title": "Dtype",
+      "type": "string"
+    },
+    "evaluation": {
+      "additionalProperties": true,
+      "title": "Evaluation",
+      "type": "object"
+    },
+    "hardware": {
+      "additionalProperties": true,
+      "title": "Hardware",
+      "type": "object"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "operation": {
+      "$ref": "#/$defs/Operation"
+    },
+    "parameters_after": {
+      "minimum": 0,
+      "title": "Parameters After",
+      "type": "integer"
+    },
+    "parameters_before": {
+      "minimum": 0,
+      "title": "Parameters Before",
+      "type": "integer"
+    },
+    "parent_model_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Model Id"
+    },
+    "quality_gate": {
+      "$ref": "#/$defs/GateStatus",
+      "default": "INCONCLUSIVE"
+    },
+    "representation": {
+      "default": "dense",
+      "enum": [
+        "dense",
+        "mpo",
+        "quantized"
+      ],
+      "title": "Representation",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seed": {
+      "default": 42,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "source_hash": {
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "transformations": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Transformations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "model_id",
+    "operation",
+    "architecture",
+    "source_hash",
+    "artifact_hash",
+    "parameters_before",
+    "parameters_after",
+    "bytes_before",
+    "bytes_after"
+  ],
+  "title": "ArtifactManifest",
+  "type": "object"
+}
