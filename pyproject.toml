@@ -1,0 +1,153 @@
+[build-system]
+requires = ["hatchling>=1.25,<2.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "murdok-model-forge"
+version = "0.1.0"
+description = "Model transformation, tensor compression and continual learning platform"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "MURDOK Model Forge Contributors" }]
+keywords = [
+  "llm",
+  "abliteration",
+  "tensor-networks",
+  "mpo",
+  "tensor-train",
+  "quantization",
+  "continual-learning",
+  "ewc",
+  "lora",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+
+dependencies = [
+  "torch>=2.6,<3.0",
+  "numpy>=1.26,<3.0",
+  "safetensors>=0.5.3,<1.0",
+  "pydantic>=2.9,<3.0",
+  "pydantic-settings>=2.5,<3.0",
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.32,<1.0",
+  "typer>=0.15,<1.0",
+  "pyyaml>=6.0,<7.0",
+  "psutil>=6.0,<8.0",
+  "rich>=13.7,<15.0",
+  "transformers>=4.48,<6.0",
+  "tokenizers>=0.20,<1.0",
+  "httpx>=0.27,<1.0",
+  "python-multipart>=0.0.12,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<10.0",
+  "pytest-cov>=6.0,<8.0",
+  "hypothesis>=6.100,<7.0",
+  "ruff>=0.13,<1.0",
+  "mypy>=1.15,<3.0",
+  "jsonschema>=4.23,<5.0",
+  "scipy>=1.14,<2.0",
+]
+gpu = ["triton>=3.2,<4.0; platform_system == 'Linux'"]
+quant = ["bitsandbytes>=0.45,<1.0; platform_system == 'Linux'"]
+
+[project.scripts]
+forge = "murdok_model_forge.cli:app"
+forge-api = "murdok_model_forge.api.app:run"
+
+[project.urls]
+Homepage = "https://github.com/murdok1982/MURDOK-MODEL-FORGE"
+Source = "https://github.com/murdok1982/MURDOK-MODEL-FORGE"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/murdok_model_forge"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = [".factory", "storage", "apps/web/node_modules", "apps/web/dist", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "C4", "SIM", "PT", "RUF", "S", "T20"]
+ignore = [
+  "N803",  # W, H, A, B are legitimate matrix names
+  "N806",
+  "N812",
+  "S311",  # torch.rand is not a cryptographic context
+  "S105",  # "PASS" is a gate status, not a credential
+  "B008",  # Typer/FastAPI idiom
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "D", "S101", "S105", "S106", "S108", "PT011", "PT018", "B017", "B007",
+  "RUF059", "T201", "E501", "SIM222",
+]
+"src/murdok_model_forge/cli.py" = ["B008", "RUF001"]
+"src/murdok_model_forge/continual/verifier.py" = ["S603"]  # audited subprocess sandbox
+"examples/**" = ["D", "T201", "S106", "E501"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"pickle".msg = "Arbitrary pickle deserialization is forbidden (SECURITY_AUDIT.md). Use safetensors + JSON manifests."
+"_pickle".msg = "Arbitrary pickle deserialization is forbidden (SECURITY_AUDIT.md)."
+"dill".msg = "Arbitrary deserialization is forbidden (SECURITY_AUDIT.md)."
+"marshal".msg = "Arbitrary deserialization is forbidden (SECURITY_AUDIT.md)."
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/murdok_model_forge"]
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_equality = true
+show_error_codes = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+pythonpath = ["src"]
+markers = [
+  "unit: fast hermetic unit tests",
+  "numerical: numerical invariants against independent references",
+  "integration: multi-module end-to-end tests",
+  "security: adversarial loader/path/schema tests",
+  "performance: timing and memory measurements",
+  "slow: exceeds the fast gate budget",
+  "e2e: full product flow",
+]
+filterwarnings = ["ignore::DeprecationWarning:transformers.*"]
+
+[tool.coverage.run]
+source = ["src/murdok_model_forge"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:"]
+fail_under = 0
