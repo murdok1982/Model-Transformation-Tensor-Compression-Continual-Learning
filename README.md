@@ -161,27 +161,32 @@ El estudio gráfico **«Cómo aprende una máquina sin crecer ni olvidar»** (12
 La pieza sonora **«IA que se automejora sin crecer»** acompaña al estudio gráfico y al documento científico. Se integra aquí con un reproductor HTML propio —forma de onda interactiva, búsqueda por clic, velocidad, volumen y atajos de teclado—.
 
 <p align="center">
-  <a href="docs/media/audio-player.html">
-    <img src="docs/comic/cover.jpg" alt="Abrir el audioestudio interactivo" width="70%" />
+  <a href="https://murdok1982.github.io/Model-Transformation-Tensor-Compression-Continual-Learning/media/audio-player.html">
+    <img src="docs/media/audio-player.jpg" alt="Audioestudio interactivo: waveform, velocidad, volumen y marcadores" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="docs/media/audio-player.html">▶ Abrir el audioestudio interactivo</a></strong>
-  &nbsp;·&nbsp;
-  <a href="docs/media/IA_que_se_automejora_sin_crecer.m4a">Descargar el audio (M4A)</a>
+  <video controls preload="metadata" poster="docs/media/audio-cover.jpg" width="100%">
+    <source src="https://raw.githubusercontent.com/murdok1982/Model-Transformation-Tensor-Compression-Continual-Learning/main/docs/media/audio-podcast.mp4" type="video/mp4" />
+    Tu navegador no puede reproducir el audio incrustado. Usa el
+    <a href="docs/media/audio-podcast.mp4">MP4</a> o el
+    <a href="https://murdok1982.github.io/Model-Transformation-Tensor-Compression-Continual-Learning/media/audio-player.html">reproductor interactivo</a>.
+  </video>
 </p>
 
-<audio controls preload="metadata" style="width:100%">
-  <source src="docs/media/IA_que_se_automejora_sin_crecer.m4a" type="audio/mp4" />
-  Tu navegador no reproduce el audio incrustado. Usa el
-  <a href="docs/media/IA_que_se_automejora_sin_crecer.m4a">enlace de descarga</a>
-  o abre el <a href="docs/media/audio-player.html">reproductor interactivo</a>.
-</audio>
+<p align="center">
+  <strong><a href="https://murdok1982.github.io/Model-Transformation-Tensor-Compression-Continual-Learning/media/audio-player.html">▶ Abrir el audioestudio interactivo (GitHub Pages)</a></strong>
+  &nbsp;·&nbsp;
+  <a href="docs/media/audio-podcast.mp4">Reproducir / descargar MP4</a>
+  &nbsp;·&nbsp;
+  <a href="docs/media/IA_que_se_automejora_sin_crecer.m4a">M4A original</a>
+</p>
 
-> **Cómo escucharlo.** El reproductor es una página estática: ábrela desde el repositorio o sírvela en local con
-> `python3 -m http.server 8080 --directory docs/media` y visita `http://127.0.0.1:8080/audio-player.html`.
-> Si GitHub no muestra el elemento `<audio>` incrustado, el enlace al reproductor y la descarga siguen disponibles.
+> **Cómo escucharlo.** GitHub no permite incrustar `<audio>` con controles en un README. Para que el audio sea
+> visible y reproducible dentro del propio README se incluye un **MP4 con la portada y la pista completa**; además,
+> el reproductor interactivo está desplegado en **GitHub Pages** (forma de onda, búsqueda por clic, ±10 s,
+> velocidad 0.75×–1.5×, volumen y atajos de teclado).
 >
 > **Contenido.** El audio es una obra del propietario. Los marcadores del reproductor son proporcionales a la
 > duración; no se presentan como capítulos confirmados por el autor. Las afirmaciones técnicas del proyecto se
