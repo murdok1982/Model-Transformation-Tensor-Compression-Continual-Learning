@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MURDOK MODEL FORGE · Responsive audit</title>
+<style>
+  :root { --bg:#0b0f0e; --surface:#131917; --border:#26302c; --text:#e8ede9; --muted:#8fa39a; --accent:#3ddc91; --danger:#f0605c; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font:13px/1.5 Inter,system-ui,sans-serif; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p { color:var(--muted); margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; overflow:hidden; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  .label { font:11px ui-monospace,monospace; color:var(--muted); }
+  .verdict { font:10px ui-monospace,monospace; padding:2px 7px; border-radius:99px; border:1px solid var(--border); }
+  .verdict.ok { color:var(--accent); border-color:rgba(61,220,145,.4); }
+  .verdict.bad { color:var(--danger); border-color:rgba(240,96,92,.4); }
+  .frame { position:relative; width:100%; background:#070a09; border:1px dashed var(--border); border-radius:8px; overflow:hidden; }
+  .frame iframe { border:0; display:block; background:var(--bg); transform-origin:0 0; }
+  .frame.mobile { height:560px; }
+  .frame.tablet { height:560px; }
+  .frame.desktop { height:560px; }
+  .frame.mobile iframe { width:375px; height:812px; transform:scale(.67); }
+  .frame.tablet iframe { width:768px; height:900px; transform:scale(.72); }
+  .frame.desktop iframe { width:1440px; height:900px; transform:scale(.42); }
+  .meta { font:10px ui-monospace,monospace; color:var(--muted); margin-top:8px; white-space:pre-wrap; }
+  .note { margin-top:20px; padding:12px; border:1px solid var(--border); border-radius:10px; color:var(--muted); }
+  @media (max-width:1100px) { .grid { grid-template-columns:1fr; } .frame iframe { transform:none !important; width:100% !important; } }
+</style>
+</head>
+<body>
+  <h1>Responsive audit · MURDOK MODEL FORGE</h1>
+  <p>Iframes reales a 375 px, 768 px y 1440 px. Cada tarjeta mide <code>scrollWidth &gt; clientWidth</code> en la aplicación.</p>
+  <div class="grid">
+    <div class="card" data-width="375">
+      <div class="head"><span class="label">375 px · móvil</span><span class="verdict" id="v-375">midiendo</span></div>
+      <div class="frame mobile"><iframe src="/" title="Vista móvil 375"></iframe></div>
+      <div class="meta" id="m-375"></div>
+    </div>
+    <div class="card" data-width="768">
+      <div class="head"><span class="label">768 px · tablet</span><span class="verdict" id="v-768">midiendo</span></div>
+      <div class="frame tablet"><iframe src="/" title="Vista tablet 768"></iframe></div>
+      <div class="meta" id="m-768"></div>
+    </div>
+    <div class="card" data-width="1440">
+      <div class="head"><span class="label">1440 px · escritorio</span><span class="verdict" id="v-1440">midiendo</span></div>
+      <div class="frame desktop"><iframe src="/" title="Vista escritorio 1440"></iframe></div>
+      <div class="meta" id="m-1440"></div>
+    </div>
+  </div>
+  <div class="note">
+    La auditoría comprueba desbordamiento horizontal del documento. No sustituye una revisión visual humana;
+    acompaña a <code>docs/UI_REVIEW.md</code> y a la auditoría Lighthouse.
+  </div>
+<script src="ui-check.js"></script>
+</body>
+</html>
