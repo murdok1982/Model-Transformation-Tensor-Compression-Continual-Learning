@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "MetricStatus": {
+      "enum": [
+        "measured",
+        "estimated",
+        "not_available"
+      ],
+      "title": "MetricStatus",
+      "type": "string"
+    },
+    "MetricValue": {
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "samples": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Samples"
+        },
+        "status": {
+          "$ref": "#/$defs/MetricStatus",
+          "default": "measured"
+        },
+        "unit": {
+          "default": "",
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "title": "MetricValue",
+      "type": "object"
+    },
+    "ModelState": {
+      "enum": [
+        "IMPORTED",
+        "INSPECTED",
+        "BASELINE_VALIDATED",
+        "ABLITERATED",
+        "COMPRESSED",
+        "RECOVERED",
+        "LEARNING_CANDIDATE",
+        "CONSOLIDATED",
+        "VALIDATED",
+        "EXPORTED",
+        "REJECTED",
+        "ROLLED_BACK"
+      ],
+      "title": "ModelState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "architecture": {
+      "title": "Architecture",
+      "type": "string"
+    },
+    "artifact_bytes": {
+      "minimum": 0,
+      "title": "Artifact Bytes",
+      "type": "integer"
+    },
+    "config": {
+      "additionalProperties": true,
+      "title": "Config",
+      "type": "object"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dtype": {
+      "default": "float32",
+      "title": "Dtype",
+      "type": "string"
+    },
+    "hardware": {
+      "additionalProperties": true,
+      "title": "Hardware",
+      "type": "object"
+    },
+    "license": {
+      "default": "unspecified",
+      "title": "License",
+      "type": "string"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "$ref": "#/$defs/MetricValue"
+      },
+      "title": "Metrics",
+      "type": "object"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "parameters": {
+      "minimum": 0,
+      "title": "Parameters",
+      "type": "integer"
+    },
+    "parent_model_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Model Id"
+    },
+    "sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Sha256",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/ModelState",
+      "default": "IMPORTED"
+    },
+    "tokenizer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tokenizer"
+    },
+    "validated": {
+      "default": false,
+      "title": "Validated",
+      "type": "boolean"
+    },
+    "version": {
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "model_id",
+    "name",
+    "architecture",
+    "source",
+    "parameters",
+    "artifact_bytes",
+    "sha256"
+  ],
+  "title": "ModelRecord",
+  "type": "object"
+}
