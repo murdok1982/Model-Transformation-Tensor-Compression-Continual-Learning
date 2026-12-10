@@ -99,8 +99,8 @@ GET /compression → SPA fallback 200
 
 - Repositorio: `https://github.com/murdok1982/Model-Transformation-Tensor-Compression-Continual-Learning`
 - Rama: `main`
-- Commits: **227** (historial granular, sin commits vacíos)
-- README: cómic de 12 páginas desplegado inline + audioestudio interactivo.
+- Commits: **235+** (historial granular, sin commits vacíos)
+- README: cómic de 12 páginas desplegado inline + audio MP4 reproducible inline (user-attachment público) + reproductor interactivo en GitHub Pages.
 
 ## 6. Firma
 
