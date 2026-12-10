@@ -12,7 +12,7 @@
   <code>Python 3.11–3.12</code> · <code>PyTorch</code> · <code>Transformers</code> · <code>Safetensors</code> · <code>FastAPI</code> · <code>React 19</code> · <code>CPU-first</code>
 </p>
 
-> **Estado de entrega:** 122 tests automatizados en verde · 0 hallazgos CRITICAL/HIGH en la auditoría · build de producción de la UI verificado · GPU no disponible en este host (declarada como bloqueada, nunca como validada).
+> **Estado de entrega:** 130 tests automatizados en verde · 0 hallazgos CRITICAL/HIGH en la auditoría · build de producción de la UI verificado · GPU no disponible en este host (declarada como bloqueada, nunca como validada).
 
 ---
 
@@ -605,7 +605,7 @@ Documentación interactiva: `http://127.0.0.1:8000/docs`.
 
 | Gate | Comando | Resultado |
 | :--- | :--- | :--- |
-| Tests del producto | `pytest -q` | **122 passed** |
+| Tests del producto | `pytest -q` | **130 passed** |
 | Lint | `ruff check src tests examples` | **0 errores** (ver `RELEASE_READINESS.md`) |
 | Tipos | `mypy src/murdok_model_forge` | **0 errores** |
 | Build UI | `npm run build` | TypeScript + Vite OK; bundle dividido |

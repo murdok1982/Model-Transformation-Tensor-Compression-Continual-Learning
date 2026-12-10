@@ -95,7 +95,14 @@ GET /compression → SPA fallback 200
 
 ---
 
-## 5. Firma
+## 5. Publicación
+
+- Repositorio: `https://github.com/murdok1982/Model-Transformation-Tensor-Compression-Continual-Learning`
+- Rama: `main`
+- Commits: **227** (historial granular, sin commits vacíos)
+- README: cómic de 12 páginas desplegado inline + audioestudio interactivo.
+
+## 6. Firma
 
 ```text
 Release candidate: MURDOK MODEL FORGE 0.1.0
