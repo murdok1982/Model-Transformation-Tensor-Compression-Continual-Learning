@@ -1,0 +1,45 @@
+MURDOK MODEL FORGE
+Copyright 2026 murdok1982 and contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It integrates ideas and reimplemented algorithms from two source repositories
+owned by the same author:
+
+1. TensorCompact-Engine — Apache License 2.0
+   https://github.com/murdok1982/TensorCompact-Engine
+   Reused concepts: TT-SVD / MPO decomposition, tensorisation conventions,
+   shape search, quantization error accounting and artifact manifests.
+   The implementation in this repository is a clean-room adaptation under the
+   MURDOK MODEL FORGE contracts; no source package is imported at runtime.
+
+2. Abliteration — MIT License
+   https://github.com/murdok1982/Abliteration
+   Reused concepts: residual-stream projection discovery, activation capture,
+   direction estimation with ROC-AUC, orthogonalization and refusal evaluation.
+   The MIT license text is preserved in docs/LICENSE-ABLITERATION-MIT.txt.
+   No source package is imported at runtime.
+
+Third-party runtime dependencies retain their own licenses:
+- PyTorch (BSD-style)
+- Hugging Face Transformers (Apache-2.0)
+- Safetensors (Apache-2.0)
+- FastAPI (MIT), Starlette (BSD-3-Clause), Uvicorn (BSD-3-Clause)
+- Pydantic (MIT)
+- NumPy (BSD-3-Clause)
+- psutil (BSD-3-Clause)
+- Typer (MIT), Rich (MIT)
+- React, React DOM, React Router (MIT)
+- Recharts (MIT), Lucide (ISC)
+
+The scientific study "LLMs Auto-mejorables Constantes" and the graphic study
+"Cómo aprende una máquina sin crecer ni olvidar" are works of the owner and are
+included as documentary references, not as licensed source code.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
