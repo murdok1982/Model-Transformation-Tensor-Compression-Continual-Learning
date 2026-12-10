@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+/dist/
+/build/
+
+# Local product state
+storage/
+storage-demo/
+*.db
+*.db-wal
+*.db-shm
+runs/
+checkpoints/
+exports/
+models/
+memory/
+datasets/
+
+# Frontend
+apps/web/node_modules/
+apps/web/.vite/
+
+# Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Large local artifacts (keep the curated media assets)
+*.bin
+*.pt
+*.pth
+*.gguf
